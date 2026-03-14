@@ -1,0 +1,216 @@
+/* Общий сброс — чтобы браузер не добавлял свои отступы */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Страница целиком */
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    padding: 40px;
+  }
+  
+  /* ===== ШАПКА ===== */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    padding: 16px 32px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 32px;
+  }
+  
+  .header-logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #222;
+  }
+  
+  .header-nav {
+    display: flex;
+    gap: 24px;
+  }
+  
+  .header-nav a {
+    text-decoration: none;
+    color: #222;
+    font-size: 15px;
+    transition: color 0.2s ease;
+  }
+  
+  .header-nav a:hover {
+    color: #e63946;
+  }
+  
+  .header-cart {
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #222;
+    transition: color 0.2s ease;
+  }
+  
+  .header-cart:hover {
+    color: #e63946;
+  }
+  
+  /* ===== КАТАЛОГ ===== */
+  .catalog {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  
+  /* ===== КАРТОЧКА ТОВАРА ===== */
+  .product-card {
+    background-color: white;
+    width: 220px;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .product-card img {
+    width: 100%;
+    border-radius: 8px;
+  }
+  
+  .product-card h2 {
+    font-size: 16px;
+    margin-top: 12px;
+    color: #222;
+  }
+  
+  .product-card p {
+    font-size: 18px;
+    font-weight: bold;
+    color: #e63946;
+    margin-top: 8px;
+  }
+  
+  .product-card button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    background-color: #222;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .product-card button:hover {
+    background-color: #e63946;
+  }
+  
+  /* ===== ФУТЕР ===== */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 48px;
+    padding: 24px 32px;
+    background-color: #222;
+    border-radius: 12px;
+    color: white;
+    font-size: 14px;
+  }
+  
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+  
+  .footer-links a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  
+  .footer-links a:hover {
+    color: #e63946;
+  }
+
+  /* ===== КОРЗИНА ===== */
+  .cart-panel {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: none;
+  }
+
+  .cart-panel.open {
+    display: block;
+  }
+
+  .cart-items {
+    margin: 16px 0;
+  }
+
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 15px;
+  }
+
+  .cart-empty {
+    color: #999;
+    font-size: 15px;
+  }
+
+  .cart-total {
+    font-weight: bold;
+    font-size: 18px;
+    text-align: right;
+    margin-top: 12px;
+  }
+  
+  /* ===== АДАПТИВ ===== */
+  
+  /* Планшет — до 768px */
+  @media (max-width: 768px) {
+  
+    .header {
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+  
+    .product-card {
+      width: calc(50% - 12px);
+    }
+  
+    .footer {
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+  }
+  
+  /* Телефон — до 480px */
+  @media (max-width: 480px) {
+  
+    body {
+      padding: 16px;
+    }
+  
+    .product-card {
+      width: 100%;
+    }
+  
+    .header-nav {
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+  }

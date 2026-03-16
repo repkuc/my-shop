@@ -5,7 +5,7 @@ let cartItems = []
 
 const cart = document.querySelector('.header-cart')
 const cartPanel = document.getElementById('cart-panel')
-const cartItemContainer = document.getElementById('cart-items')
+const cartItemsContainer = document.getElementById('cart-items')
 const cartTotalPrice = document.getElementById('cart-total-price')
 let buttons = document.querySelectorAll('.product-card button')
 
@@ -35,25 +35,35 @@ buttons.forEach(function (button) {
 })
 
 function renderCart() {
-    let total = 0
-    cartItems.forEach(function (item) {
-        total += item.price
-    })
+  let total = 0
+  cartItems.forEach(function(item) {
+    total += item.price
+  })
 
-    if (cartItems.length === 0) {
-        cartItemContainer.innerHTML = '<p class="cart-empty">Корзина пуста</p>'
-        cartTotalPrice.textContent = '0€'
-        return
-    }
+  if (cartItems.length === 0) {
+    cartItemsContainer.innerHTML = '<p class="cart-empty">Корзина пуста</p>'
+    cartTotalPrice.textContent = '0€'
+    return
+  }
 
-    let html = ''
-    cartItems.forEach(function (item) {
-        html += '<div class="cart-item">'
-        html += '<span>' + item.name + '</span>'
-        html += '<span>' + item.price + '€</span>'
-        html += '</div>'
-    })
+  let html = ''
+  cartItems.forEach(function(item, index) {
+    html += '<div class="cart-item">'
+    html += '<span>' + item.name + '</span>'
+    html += '<span>' + item.price + '€</span>'
+    html += '<button onclick="removeItem(' + index + ')">✕</button>'
+    html += '</div>'
+  })
 
-    cartItemContainer.innerHTML = html
-    cartTotalPrice.textContent = total.toFixed(2) + '€'
+  cartItemsContainer.innerHTML = html
+  cartTotalPrice.textContent = total.toFixed(2) + '€'
+}
+
+function removeItem(index) {
+  cartItems = cartItems.filter(function(item, i) {
+    return i !== index
+  })
+  cartCount -= 1
+  cart.textContent = '🛒 Корзина (' + cartCount + ')'
+  renderCart()
 }
